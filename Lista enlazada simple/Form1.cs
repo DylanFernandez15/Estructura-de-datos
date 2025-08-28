@@ -12,9 +12,39 @@ namespace Lista_enlazada_simple
 {
     public partial class Form1 : Form
     {
+        Lista l = new Lista();
         public Form1()
         {
             InitializeComponent();
+        }
+
+        private void btnInsertar_Click(object sender, EventArgs e)
+        {
+            listDatos.Items.Clear();
+            l.insertar(int.Parse(textNumero.Text));
+            l.mostrar(listDatos);
+            textNumero.Clear();
+        }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            l.eliminar(int.Parse(textNumero.Text));
+            listDatos.Items.Clear();
+            l.mostrar(listDatos);
+            textNumero.Clear();
+        }
+
+        private void listDatos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (l.buscar(int.Parse(textNumero.Text)))
+                MessageBox.Show($"El número {textNumero.Text} si existe");
+            else
+                MessageBox.Show($"El númwero {textNumero.Text} no existe");
         }
     }
 }
